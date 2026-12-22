@@ -1,0 +1,12 @@
+.env*
+*.key
+*.pem
+node_modules/
+__pycache__/
+*.pyc
+venv/
+v/
+fontes/pdf/f/
+fontes/pdf/*.html
+fontes/pdf/foto.*
+*.cropped.png

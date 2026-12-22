@@ -1,0 +1,14 @@
+import sys; sys.path.insert(0,'../cb')
+src=open('../diag/diag.py').read().split('row([g(')[0]; exec(src)
+from PIL import Image,ImageDraw
+def dg(k):
+    im=chord(**D[k],nfrets=3); return im.crop((0,0,im.width,258*S)).resize((int(im.width*.8),int(258*S*.8)),Image.LANCZOS)
+C={'ciranda':['E','B7']}
+for k,cs in C.items():
+    a=Image.open('../mt/f-%s.png'%k).convert('RGB'); ds=[dg(c) for c in cs]; gap=40
+    w=sum(d.width for d in ds)+gap*(len(ds)-1); h=ds[0].height
+    o=Image.new('RGB',(a.width,a.height+h+45),'white'); o.paste(a,(0,0))
+    ImageDraw.Draw(o).line([(60,a.height+5),(a.width-60,a.height+5)],fill='#bbbbbb',width=2)
+    x=(a.width-w)//2
+    for d in ds: o.paste(d,(x,a.height+28)); x+=d.width+gap
+    o.save(k+'.png'); print(k,o.size)
